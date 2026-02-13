@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Final Lock</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    input {
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+
+    button {
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      margin-left: 0.5rem;
+      cursor: pointer;
+      background-color: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .celebration {
+      font-size: 1.5rem;
+      animation: fadeIn 2s ease-in-out;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Startscherm met alleen de titel -->
+  <h1>The Final Lock</h1>
+  
+  <div id="inputArea" class="hidden">
+    <input type="text" id="accessCode" placeholder="Enter code here">
+    <button onclick="checkCode()">Submit</button>
+  </div>
+  
+  <div id="message" class="hidden">
+    <h1>Europe is restored!</h1>
+    <p>Borders are open, values are back, and inclusion is alive.</p>
+    <p>Thanks to your teamwork, creativity, and problem-solving, you unlocked all zones and saved Europe.</p>
+    <p>You didn’t just escape, you made a difference!</p>
+    <p>- The TERA movement</p>
+  </div>
+
+  <script>
+    // Klik op de titel opent het code-input
+    document.querySelector('h1').addEventListener('click', () => {
+      document.querySelector('h1').classList.add('hidden');
+      document.getElementById('inputArea').classList.remove('hidden');
+    });
+
+    function checkCode() {
+      const code = document.getElementById('accessCode').value.trim();
+      if(code.toLowerCase() === 'linked') {
+        document.getElementById('inputArea').classList.add('hidden');
+        document.getElementById('message').classList.remove('hidden');
+      } else {
+        alert('Incorrect code! Try again.');
+      }
+    }
+  </script>
+</body>
+</html>
